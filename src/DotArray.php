@@ -362,6 +362,25 @@ class DotArray implements ArrayAccess, Countable, IteratorAggregate, JsonSeriali
             return [[]];
         }
 
+        // Without a backslash there is nothing to unescape, so splitting on dots is enough.
+        if (strpos($path, '\\') === false) {
+            $parts = [];
+            $keys = [];
+
+            foreach (explode('.', $path) as $segment) {
+                if ($segment === '*') {
+                    $parts[] = $keys;
+                    $keys = [];
+                } else {
+                    $keys[] = $segment;
+                }
+            }
+
+            $parts[] = $keys;
+
+            return $parts;
+        }
+
         $parts = [[]];
         $part = 0;
         $segment = '';
@@ -396,6 +415,10 @@ class DotArray implements ArrayAccess, Countable, IteratorAggregate, JsonSeriali
      */
     private function trimPath(string $path): string
     {
+        if ($path === '' || (strpos('. ', $path[0]) === false && strpos('. ', $path[-1]) === false)) {
+            return $path;
+        }
+
         $path = ltrim($path, '. ');
         $end = strlen($path);
 
