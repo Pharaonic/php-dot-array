@@ -36,7 +36,7 @@ git remote add upstream https://github.com/Pharaonic/php-dot-array.git
 
 ## Choose the target branch
 
-Check out the branch that matches the PHP version you are targeting:
+Check out the branch that matches the PHP version you are targeting. For a bug fix, use the oldest line that has the bug:
 
 ```bash
 git checkout 8.0.x
@@ -65,20 +65,20 @@ docs/
 - Add or update tests for behavior changes. Path behavior must stay the same across `get()`, `set()`, `has()` and `delete()`.
 - Preserve backward compatibility whenever possible, including method signatures (subclasses depend on them). Document any change in results in `UPGRADE.md`.
 - Update `/docs` when the public API or usage changes.
-- Add an entry to `CHANGELOG.md` under `Unreleased`.
+- Add an entry to `CHANGELOG.md` under the line's `## 8.N.p - Unreleased` heading.
 - Do not introduce breaking changes without discussing them in an issue first.
 
 ## Run checks
 
 ```bash
-composer test      # PHPUnit
-composer analyse   # PHPStan (level max)
-composer lint      # PHP_CodeSniffer (PSR-12); `composer format` fixes most issues
-composer check     # all of the above
-composer validate --strict
+composer test           # Pest
+composer analyse        # PHPStan (level max)
+composer format:check   # Pint; `composer format` fixes the style
+composer security       # Composer audit
+composer check          # composer validate --strict and all of the above
 ```
 
-All checks must pass. CI also runs the tests with the lowest allowed dependency versions.
+The scripts run on the PHP that runs Composer, so use the branch's PHP version, for example `php8.5 $(which composer) check` on `8.5.x`. All checks must pass. CI also runs the tests with the lowest allowed dependency versions, on Linux and Windows.
 
 ## Push and open a pull request
 
@@ -86,7 +86,7 @@ All checks must pass. CI also runs the tests with the lowest allowed dependency 
 git push origin fix/wildcard-delete
 ```
 
-Open the pull request against the version branch you started from, and fill in the pull request template. Do not submit the same change to multiple version branches unless asked to.
+Open the pull request against the version branch you started from, and fill in the pull request template. Maintainers port fixes from the oldest affected line to the newer lines, so do not submit the same change to several branches.
 
 ## Code of Conduct
 

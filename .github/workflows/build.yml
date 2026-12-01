@@ -1,91 +1,203 @@
 name: Build
-
-on:
+'on':
   push:
     branches:
-      - '8.*.x'
-      - develop
-      - main
-    paths-ignore:
-      - 'README.md'
-      - 'docs/**'
-
+    - develop
+    - 8.*.x
   pull_request:
     branches:
-      - '8.*.x'
-      - develop
-      - main
-
-  workflow_dispatch:
-
+    - develop
+    - 8.*.x
+  workflow_dispatch: null
+concurrency:
+  group: build-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
 permissions:
   contents: read
-
-concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
-
 jobs:
-  php:
-    name: Resolve PHP versions
+  matrix:
     runs-on: ubuntu-latest
     outputs:
-      versions: ${{ steps.php.outputs.versions }}
-
+      php: ${{ steps.php.outputs.versions }}
+      lowest: ${{ steps.php.outputs.lowest }}
     steps:
-      # Each "8.N.x" branch targets exactly PHP 8.N; any other branch uses the 8.5 baseline.
-      - name: Resolve PHP versions from branch
-        id: php
-        shell: bash
-        run: |
-          BRANCH="${GITHUB_BASE_REF:-${GITHUB_REF_NAME}}"
-
-          if [[ "${BRANCH}" =~ ^8\.[0-9]+\.x$ ]]; then
-            VERSIONS="[\"${BRANCH%.x}\"]"
-          else
-            VERSIONS='["8.5"]'
-          fi
-
-          echo "branch=${BRANCH} php=${VERSIONS}"
-          echo "versions=${VERSIONS}" >> "$GITHUB_OUTPUT"
-
-  tests:
-    name: PHP ${{ matrix.php }} - ${{ matrix.dependencies }}
-    needs: php
+    - name: Checkout
+      uses: actions/checkout@v7
+    - name: Read supported PHP minors
+      id: php
+      shell: bash
+      run: |
+        constraint="$(jq -r '.require.php' composer.json)"
+        if [[ ! "$constraint" =~ ^\>=8\.([0-9]+)\ \<8\.([0-9]+)$ ]] || (( BASH_REMATCH[2] != BASH_REMATCH[1] + 1 )); then
+          echo "require.php must declare exactly one PHP minor as >=8.N <8.N+1, got: $constraint" >&2
+          exit 1
+        fi
+        version="8.${BASH_REMATCH[1]}"
+        echo "versions=$(jq -cn --arg php "$version" '[$php]')" >> "$GITHUB_OUTPUT"
+        echo "lowest=$version" >> "$GITHUB_OUTPUT"
+  validate:
+    needs:
+    - matrix
     runs-on: ubuntu-latest
-
-    strategy:
-      fail-fast: false
-      matrix:
-        php: ${{ fromJSON(needs.php.outputs.versions) }}
-        dependencies:
-          - lowest
-          - highest
-
     steps:
-      - name: Checkout
-        uses: actions/checkout@v7
-
-      - name: Setup PHP
-        uses: shivammathur/setup-php@v2
-        with:
-          php-version: ${{ matrix.php }}
-          coverage: none
-          tools: composer:v2
-
-      - name: Validate Composer
-        run: composer validate --strict
-
-      - name: Install dependencies
-        uses: ramsey/composer-install@v3
-        with:
-          dependency-versions: ${{ matrix.dependencies }}
-
-      - name: Run tests
-        run: composer test
-
-      - name: PHPStan
-        run: composer analyse -- --no-progress
-
-      - name: Coding style
-        run: composer lint
+    - name: Checkout
+      uses: actions/checkout@v7
+    - name: Setup PHP
+      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      with:
+        php-version: ${{ needs.matrix.outputs.lowest }}
+        extensions: mbstring
+        coverage: none
+        tools: composer:v2
+    - name: Install dependencies
+      uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+      with:
+        dependency-versions: highest
+    - name: Validate
+      run: composer validate --strict
+  style:
+    needs:
+    - matrix
+    - validate
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+    - name: Setup PHP
+      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      with:
+        php-version: ${{ needs.matrix.outputs.lowest }}
+        extensions: mbstring
+        coverage: none
+        tools: composer:v2
+    - name: Install dependencies
+      uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+      with:
+        dependency-versions: highest
+    - name: Style
+      run: composer format:check
+  analyse:
+    needs:
+    - matrix
+    - style
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+    - name: Setup PHP
+      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      with:
+        php-version: ${{ needs.matrix.outputs.lowest }}
+        extensions: mbstring
+        coverage: none
+        tools: composer:v2
+    - name: Install dependencies
+      uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+      with:
+        dependency-versions: highest
+    - name: Analyse
+      run: composer analyse
+  tests:
+    name: Tests - PHP ${{ matrix.php }} - ${{ matrix.os }} - ${{ matrix.dependencies }}
+    needs:
+    - matrix
+    - analyse
+    strategy:
+      fail-fast: true
+      matrix:
+        php: ${{ fromJSON(needs.matrix.outputs.php) }}
+        dependencies:
+        - lowest
+        - highest
+        os:
+        - ubuntu-latest
+        - windows-latest
+    runs-on: ${{ matrix.os }}
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+    - name: Setup PHP
+      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      with:
+        php-version: ${{ matrix.php }}
+        extensions: mbstring
+        coverage: none
+        tools: composer:v2
+    - name: Install dependencies
+      uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+      with:
+        dependency-versions: ${{ matrix.dependencies }}
+    - name: Run tests
+      run: composer test
+  security:
+    needs:
+    - matrix
+    - tests
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+    - name: Setup PHP
+      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      with:
+        php-version: ${{ needs.matrix.outputs.lowest }}
+        extensions: mbstring
+        coverage: none
+        tools: composer:v2
+    - name: Install dependencies
+      uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+      with:
+        dependency-versions: highest
+    - name: Security audit
+      run: composer security
+  archive:
+    needs:
+    - matrix
+    - security
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout
+      uses: actions/checkout@v7
+    - name: Setup PHP
+      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      with:
+        php-version: ${{ needs.matrix.outputs.lowest }}
+        extensions: mbstring
+        coverage: none
+        tools: composer:v2
+    - name: Install dependencies
+      uses: ramsey/composer-install@65e4f84970763564f46a70b8a54b90d033b3bdda # 4.0.0
+      with:
+        dependency-versions: highest
+    - name: Verify Composer archive
+      shell: bash
+      run: |
+        mkdir -p /tmp/pharaonic-ci-archive
+        composer archive --format=zip --dir=/tmp/pharaonic-ci-archive --file=package
+        unzip -t /tmp/pharaonic-ci-archive/package.zip
+  quality:
+    name: Quality gate
+    if: ${{ always() }}
+    needs:
+    - matrix
+    - validate
+    - style
+    - analyse
+    - tests
+    - security
+    - archive
+    runs-on: ubuntu-latest
+    steps:
+    - name: Require every stage to succeed
+      env:
+        NEEDS_JSON: ${{ toJSON(needs) }}
+      run: |
+        python3 - <<'PY_CHECK'
+        import json, os, sys
+        results = json.loads(os.environ['NEEDS_JSON'])
+        failed = {name: job['result'] for name, job in results.items() if job['result'] != 'success'}
+        if failed:
+            print('Required stages did not succeed:', failed)
+            sys.exit(1)
+        print('Every required stage succeeded.')
+        PY_CHECK
