@@ -78,7 +78,7 @@ composer security       # Composer audit
 composer check          # composer validate --strict and all of the above
 ```
 
-The scripts run on the PHP that runs Composer, so use the branch's PHP version, for example `php8.5 $(which composer) check` on `8.5.x`. All checks must pass. CI also runs the tests with the lowest allowed dependency versions, on Linux and Windows.
+The scripts run on the PHP that runs Composer, so use the branch's PHP version, for example `php8.6 $(which composer) check` on `8.6.x`. All checks must pass. CI also runs the tests with the lowest allowed dependency versions, on Linux and Windows.
 
 ## Push and open a pull request
 

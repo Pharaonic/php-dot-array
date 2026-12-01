@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented in this file.
 
+## 8.6.0 - Unreleased
+
+The `8.6.x` line targets PHP 8.6. The API and results are identical to `8.5.3`. See [UPGRADE.md](UPGRADE.md#from-85-to-86).
+
+### Changed
+
+- **Requires PHP `>=8.6 <8.7`.** Use the `8.5.x` line on PHP 8.5.
+- Requires `pharaonic/php-readable` `~8.6.0`, its PHP 8.6 line.
+- PHPStan analyses against PHP 8.6.
+- Development requires Pest 5.3.4 with PHPUnit 13.4.5, PHPStan 2.2.15 and Pint 1.30.6, the first releases that run on PHP 8.6 without errors or deprecations.
+
 ## 8.5.3 - 2026-12-01
 
 ### Added

@@ -1,9 +1,9 @@
 <p align="center"><a href="https://pharaonic.dev/packages/php/dot-array" target="_blank"><img src="https://raw.githubusercontent.com/Pharaonic/php-dot-array/develop/docs/cover.webp"></a></p>
 
 <p align="center">
-  <a href="https://php.net" target="_blank"><img src="https://img.shields.io/static/v1?label=PHP&message=8.5&color=blue&style=flat-square" alt="PHP Version : 8.5"></a>
+  <a href="https://php.net" target="_blank"><img src="https://img.shields.io/static/v1?label=PHP&message=8.6&color=blue&style=flat-square" alt="PHP Version : 8.6"></a>
   <img src="https://img.shields.io/static/v1?label=License&message=MIT&color=brightgreen&style=flat-square" alt="License">
-  <img src="https://github.com/Pharaonic/php-dot-array/actions/workflows/build.yml/badge.svg?branch=8.5.x" alt="Build">
+  <img src="https://github.com/Pharaonic/php-dot-array/actions/workflows/build.yml/badge.svg?branch=8.6.x" alt="Build">
   <br>
   <a href="https://packagist.org/packages/pharaonic/php-dot-array" target="_blank"><img src="https://img.shields.io/static/v1?label=Packagist&message=pharaonic/php-dot-array&color=blue&logo=packagist&logoColor=white" alt="Source"></a>
   <a href="https://packagist.org/packages/pharaonic/php-dot-array" target="_blank"><img src="https://poser.pugx.org/pharaonic/php-dot-array/v" alt="Packagist Version"></a>
