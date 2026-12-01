@@ -27,14 +27,14 @@
     "security": "https://github.com/Pharaonic/php-dot-array/security/policy"
   },
   "require": {
-    "php": ">=8.5 <8.6",
-    "pharaonic/php-readable": "~8.5.0"
+    "php": ">=8.6 <8.7",
+    "pharaonic/php-readable": "~8.6.0"
   },
   "require-dev": {
-    "laravel/pint": "^1.20",
-    "pestphp/pest": "^4.0",
-    "phpstan/phpstan": "^2.1.33",
-    "phpunit/phpunit": "^12.5.8"
+    "laravel/pint": "^1.30.6",
+    "pestphp/pest": "^5.3.4",
+    "phpstan/phpstan": "^2.2.15",
+    "phpunit/phpunit": "^13.4.5"
   },
   "autoload": {
     "psr-4": {
