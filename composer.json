@@ -1,66 +1,77 @@
 {
-    "name": "pharaonic/php-dot-array",
-    "description": "Read, write, check and delete values in deeply nested PHP arrays using dot-notation paths and wildcards.",
-    "keywords": [
-        "php",
-        "array",
-        "php array",
-        "php dot array",
-        "dot notation",
-        "asterisk",
-        "wildcard",
-        "pharaonic"
-    ],
-    "type": "library",
-    "license": "MIT",
-    "authors": [
-        {
-            "name": "Moamen Eltouny (Raggi)",
-            "email": "raggigroup@gmail.com"
-        }
-    ],
-    "homepage": "https://github.com/Pharaonic/php-dot-array",
-    "support": {
-        "issues": "https://github.com/Pharaonic/php-dot-array/issues",
-        "source": "https://github.com/Pharaonic/php-dot-array",
-        "security": "https://github.com/Pharaonic/php-dot-array/security/policy"
+  "name": "pharaonic/php-dot-array",
+  "description": "Read, write, check and delete values in deeply nested PHP arrays using dot-notation paths and wildcards.",
+  "type": "library",
+  "license": "MIT",
+  "keywords": [
+    "php",
+    "array",
+    "php array",
+    "php dot array",
+    "dot notation",
+    "asterisk",
+    "wildcard",
+    "pharaonic"
+  ],
+  "authors": [
+    {
+      "name": "Moamen Eltouny (Raggi)",
+      "email": "raggigroup@gmail.com"
+    }
+  ],
+  "homepage": "https://github.com/Pharaonic/php-dot-array",
+  "support": {
+    "docs": "https://pharaonic.dev/packages/php/dot-array",
+    "issues": "https://github.com/Pharaonic/php-dot-array/issues",
+    "source": "https://github.com/Pharaonic/php-dot-array",
+    "security": "https://github.com/Pharaonic/php-dot-array/security/policy"
+  },
+  "require": {
+    "php": ">=8.0 <8.1",
+    "pharaonic/php-readable": "~8.0.1"
+  },
+  "require-dev": {
+    "laravel/pint": "^1.5",
+    "pestphp/pest": "^1.23",
+    "phpstan/phpstan": "^2.1.18",
+    "phpunit/phpunit": "^9.6.33"
+  },
+  "autoload": {
+    "psr-4": {
+      "Pharaonic\\DotArray\\": "src/"
     },
-    "require": {
-        "php": ">=8.0 <8.1",
-        "pharaonic/php-readable": "~8.0.1"
+    "files": [
+      "src/helper.php"
+    ]
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Pharaonic\\DotArray\\Tests\\": "tests/"
+    }
+  },
+  "scripts": {
+    "test": "@php vendor/bin/pest",
+    "analyse": "@php vendor/bin/phpstan analyse --memory-limit=1G",
+    "format": "@php vendor/bin/pint",
+    "format:check": "@php vendor/bin/pint --test",
+    "security": "@composer audit",
+    "check": [
+      "@composer validate --strict",
+      "@format:check",
+      "@analyse",
+      "@test",
+      "@security"
+    ]
+  },
+  "config": {
+    "allow-plugins": {
+      "pestphp/pest-plugin": true
     },
-    "require-dev": {
-        "phpstan/phpstan": "^1.12 || ^2.0",
-        "phpunit/phpunit": "^9.6",
-        "squizlabs/php_codesniffer": "^3.13 || ^4.0"
+    "audit": {
+      "abandoned": "report"
     },
-    "config": {
-        "sort-packages": true
-    },
-    "autoload": {
-        "psr-4": {
-            "Pharaonic\\DotArray\\": "src/"
-        },
-        "files": [
-            "src/helper.php"
-        ]
-    },
-    "autoload-dev": {
-        "psr-4": {
-            "Pharaonic\\DotArray\\Test\\": "tests/"
-        }
-    },
-    "scripts": {
-        "test": "phpunit",
-        "analyse": "phpstan analyse",
-        "lint": "phpcs",
-        "format": "phpcbf",
-        "check": [
-            "@lint",
-            "@analyse",
-            "@test"
-        ]
-    },
-    "minimum-stability": "stable",
-    "prefer-stable": true
+    "sort-packages": true
+  },
+  "minimum-stability": "stable",
+  "prefer-stable": true
 }
