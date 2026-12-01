@@ -21,7 +21,7 @@ if (!function_exists('array_is_numeric')) {
     /**
      * Check if the given array's keys are integers from 0 to N, in order
      *
-     * @deprecated Use Pharaonic\Readable\Arr::isList(); will be removed in a future major release.
+     * @deprecated Use Pharaonic\Readable\Arr::isList(); kept on every existing release line.
      * @param array<mixed> $arr
      */
     function array_is_numeric(array $arr): bool
@@ -34,7 +34,7 @@ if (!function_exists('array_is_null')) {
     /**
      * Check if the given array contains Null values only
      *
-     * @deprecated Use Pharaonic\Readable\Arr::isNull(); will be removed in a future major release.
+     * @deprecated Use Pharaonic\Readable\Arr::isNull(); kept on every existing release line.
      * @param array<mixed> $arr
      */
     function array_is_null(array $arr): bool
@@ -47,7 +47,7 @@ if (!function_exists('array_is_multidimensional')) {
     /**
      * Check if any value of the given array is an array
      *
-     * @deprecated Use Pharaonic\Readable\Arr::isMultidimensional(); will be removed in a future major release.
+     * @deprecated Use Pharaonic\Readable\Arr::isMultidimensional(); kept on every existing release line.
      * @param array<mixed> $arr
      */
     function array_is_multidimensional(array $arr): bool

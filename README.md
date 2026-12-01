@@ -3,25 +3,42 @@
 <p align="center">
   <a href="https://php.net" target="_blank"><img src="https://img.shields.io/static/v1?label=PHP&message=8.0&color=blue&style=flat-square" alt="PHP Version : 8.0"></a>
   <img src="https://img.shields.io/static/v1?label=License&message=MIT&color=brightgreen&style=flat-square" alt="License">
-  <img src="https://github.com/Pharaonic/php-dot-array/actions/workflows/build.yml/badge.svg" alt="Tests">
+  <img src="https://github.com/Pharaonic/php-dot-array/actions/workflows/build.yml/badge.svg?branch=8.0.x" alt="Build">
   <br>
-  <a href="https://packagist.org/packages/Pharaonic/php-dot-array" target="_blank"><img src="https://img.shields.io/static/v1?label=Packagist&message=pharaonic/php-dot-array&color=blue&logo=packagist&logoColor=white" alt="Source"></a>
+  <a href="https://packagist.org/packages/pharaonic/php-dot-array" target="_blank"><img src="https://img.shields.io/static/v1?label=Packagist&message=pharaonic/php-dot-array&color=blue&logo=packagist&logoColor=white" alt="Source"></a>
   <a href="https://packagist.org/packages/pharaonic/php-dot-array" target="_blank"><img src="https://poser.pugx.org/pharaonic/php-dot-array/v" alt="Packagist Version"></a>
   <a href="https://packagist.org/packages/pharaonic/php-dot-array" target="_blank"><img src="https://poser.pugx.org/pharaonic/php-dot-array/downloads" alt="Packagist Downloads"></a>
 </p>
 
-<h3 align="center">Accessing arrays using dot notation and asterisk.</h3>
-<h5 align="center">Read, write, check and delete values in deeply nested PHP arrays with dot-notation paths, wildcards, escaping, ArrayAccess and reference mode.</h5>
+<h3 align="center">Read, write, check and delete values in nested PHP arrays with dot-notation paths and wildcards.</h3>
 <br>
+
+## Installation
+
+```bash
+composer require pharaonic/php-dot-array
+```
+
+## Usage
+
+```php
+$dot = dot(['users' => [['name' => 'Ahmed'], ['name' => 'Sara', 'phone' => null]]]);
+
+$dot->get('users.0.name');           // "Ahmed"
+$dot->get('users.*.name');           // ["Ahmed", "Sara"]
+$dot->get('users.1.phone', 'n/a');   // "n/a"
+
+$dot->set('users.*.active', true)->delete('users.1.phone');
+```
 
 ## Documentation
 
-You can find the detailed documentation here in [PHP Dot Array Documentation](https://pharaonic.dev/packages/php/dot-array).
+Full documentation: [PHP Dot Array Documentation](https://pharaonic.dev/packages/php/dot-array).
 
-## Contributing
+## Support & Security
 
-Thank you for considering contributing to this package! Be one of Pharaonic team.
+See [SUPPORT.md](SUPPORT.md) and [SECURITY.md](SECURITY.md). Contributions are welcome; see [CONTRIBUTING.md](CONTRIBUTING.md).
 
 ## License
 
-This package is an open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+MIT. See [LICENSE](LICENSE).

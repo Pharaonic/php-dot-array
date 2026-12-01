@@ -40,6 +40,9 @@ class DotArray implements ArrayAccess, Countable, IteratorAggregate, JsonSeriali
     /**
      * Array Items
      *
+     * Part of the subclass contract: subclasses may read and write it. It stays untyped
+     * on this release line so existing subclasses that redeclare it keep working.
+     *
      * @var array<mixed>
      */
     protected $_ITEMS = [];
@@ -299,7 +302,7 @@ class DotArray implements ArrayAccess, Countable, IteratorAggregate, JsonSeriali
     /**
      * Check if the keys are integers from 0 to N, in order
      *
-     * @deprecated Use Pharaonic\Readable\Arr::isList($dot->all()); will be removed in a future major release.
+     * @deprecated Use Pharaonic\Readable\Arr::isList($dot->all()); kept on every existing release line.
      */
     public function isNumericKeys(): bool
     {
@@ -310,7 +313,7 @@ class DotArray implements ArrayAccess, Countable, IteratorAggregate, JsonSeriali
      * Check if any value is an array
      *
      * @deprecated Use Pharaonic\Readable\Arr::isMultidimensional($dot->all());
-     *             Will be removed in a future major release.
+     *             Kept on every existing release line.
      */
     public function isMultidimensional(): bool
     {
@@ -320,7 +323,7 @@ class DotArray implements ArrayAccess, Countable, IteratorAggregate, JsonSeriali
     /**
      * Check if the array contains Null values only
      *
-     * @deprecated Use Pharaonic\Readable\Arr::isNull($dot->all()); will be removed in a future major release.
+     * @deprecated Use Pharaonic\Readable\Arr::isNull($dot->all()); kept on every existing release line.
      */
     public function isNulledValues(): bool
     {
@@ -362,6 +365,25 @@ class DotArray implements ArrayAccess, Countable, IteratorAggregate, JsonSeriali
             return [[]];
         }
 
+        // Without a backslash there is nothing to unescape, so splitting on dots is enough.
+        if (strpos($path, '\\') === false) {
+            $parts = [];
+            $keys = [];
+
+            foreach (explode('.', $path) as $segment) {
+                if ($segment === '*') {
+                    $parts[] = $keys;
+                    $keys = [];
+                } else {
+                    $keys[] = $segment;
+                }
+            }
+
+            $parts[] = $keys;
+
+            return $parts;
+        }
+
         $parts = [[]];
         $part = 0;
         $segment = '';
@@ -396,6 +418,10 @@ class DotArray implements ArrayAccess, Countable, IteratorAggregate, JsonSeriali
      */
     private function trimPath(string $path): string
     {
+        if ($path === '' || (strpos('. ', $path[0]) === false && strpos('. ', $path[-1]) === false)) {
+            return $path;
+        }
+
         $path = ltrim($path, '. ');
         $end = strlen($path);
 
