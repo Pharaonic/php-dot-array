@@ -2,6 +2,32 @@
 
 All notable changes to this project will be documented in this file.
 
+## 8.6.0 - 2026-12-01
+
+The `8.6.x` line targets PHP 8.6. The API and results are identical to `8.5.3`. See [UPGRADE.md](UPGRADE.md#from-85-to-86).
+
+### Changed
+
+- **Requires PHP `>=8.6 <8.7`.** Use the `8.5.x` line on PHP 8.5.
+- Requires `pharaonic/php-readable` `~8.6.0`, its PHP 8.6 line.
+- PHPStan analyses against PHP 8.6.
+- Development requires Pest 5.3.4 with PHPUnit 13.4.5, PHPStan 2.2.15 and Pint 1.30.6, the first releases that run on PHP 8.6 without errors or deprecations.
+
+## 8.5.3 - 2026-12-01
+
+### Added
+
+- `MAINTAINING.md`, the documentation issue form, and the standard labels.
+
+### Changed
+
+- Paths without a backslash are parsed with a single split, which makes plain-path calls such as `get('user.name')` about twice as fast as in 8.5.2. Results are unchanged.
+- The deprecated members say they are kept on every existing release line, instead of promising removal in a future major release.
+- Subclassing `DotArray` is documented: the protected `$_ITEMS` array and overriding public methods are a supported extension point.
+- Requires PHPStan 2.1.33 or later for development.
+- The test suite runs on Pest, code style is checked with Pint (`per`), and `composer check` validates, checks style, analyses, tests and audits on the PHP that runs Composer. CI runs these stages in order behind a final quality gate, with tests on Linux and Windows.
+- The global helpers file is `src/helpers.php`. It is loaded by Composer, so nothing changes for users.
+
 ## 8.5.2 - 2026-10-08
 
 ### Changed
@@ -122,6 +148,10 @@ The `8.0.x` line targets PHP 8.0. The API is unchanged from 2.x, but some result
 - `get('')` still returns the whole array and `has('')` is still `true`; `set('')` and `delete('')` still do nothing.
 - Leading and trailing dots and spaces in a path are still ignored, and `a..b` still means an empty-string key.
 - `setArray()` after `setReference()` still replaces the referenced array.
+
+## Before the PHP release lines
+
+The `8.4.0` and `8.5.0` releases below came from earlier branches that required PHP `^8.4` and `^8.5`, before each PHP version got its own release line. The current lines start with `8.0.0`, `8.1.0`, … above.
 
 ## 8.5.0 - 2026-04-09
 
