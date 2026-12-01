@@ -387,7 +387,7 @@ it('returns an empty string when encoding fails, or throws on request', function
     $dot = new DotArray(["\xB1"]);
 
     expect($dot->toJson())->toBe('')
-        ->and(fn () => $dot->toJson(null, JSON_THROW_ON_ERROR))->toThrow(JsonException::class);
+        ->and(fn() => $dot->toJson(null, JSON_THROW_ON_ERROR))->toThrow(JsonException::class);
 });
 
 it('uses jsonSerialize() for json_encode()', function () {
