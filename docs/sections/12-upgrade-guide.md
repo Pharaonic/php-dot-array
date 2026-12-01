@@ -1,20 +1,14 @@
 ## Upgrade Guide
 
-Patch releases within the `8.5.x` line need no migration steps: they keep every result and signature. Each release is listed in the [changelog]({package.githubUrl}/blob/8.5.x/CHANGELOG.md).
+Patch releases within the `8.6.x` line need no migration steps: they keep every result and signature. Each release is listed in the [changelog]({package.githubUrl}/blob/8.6.x/CHANGELOG.md).
 
 Each PHP version has its own release line (`8.0.x`, `8.1.x`, …) with the same API. Composer picks the line that matches your PHP version, so upgrading PHP needs no code changes.
-
-### From 8.5.0 to 8.5.1
-
-:::warning Patch with result changes
-`8.5.0` still ran the 2.x engine. `8.5.1` is a patch release, so `composer update` installs it automatically, but every change listed under From 2.x to 8.0 applies. Review them first, or pin `8.5.0` with `composer require pharaonic/php-dot-array:8.5.0` until you have.
-:::
 
 ### From 2.x to 8.0
 
 Version 8.0.0 rebuilt the path engine. Every method and helper from 2.x still exists with the same parameters, and `delete()` still returns `bool`, but some results changed. Most of them were bugs.
 
-The full list, with before and after values for every change, is in [UPGRADE.md]({package.githubUrl}/blob/8.5.x/UPGRADE.md).
+The full list, with before and after values for every change, is in [UPGRADE.md]({package.githubUrl}/blob/8.6.x/UPGRADE.md).
 
 #### What Changed
 
