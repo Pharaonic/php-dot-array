@@ -21,6 +21,8 @@
 | `jsonSerialize()` | The array, for `json_encode()`. | `array` |
 | `offsetGet()` / `offsetSet()` / `offsetExists()` / `offsetUnset()` | `ArrayAccess`: see [ArrayAccess & Interfaces](#array-access). | |
 
+To subclass `DotArray`, see [Extending](#extending).
+
 ### Helper
 
 | Function | Description | Returns |
@@ -29,7 +31,7 @@
 
 ### Deprecated
 
-These still work, but will be removed in a future major release:
+These still work, without runtime warnings, and are kept on every existing release line:
 
 | Name | Use instead |
 | --- | --- |
