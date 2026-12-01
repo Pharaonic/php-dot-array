@@ -11,7 +11,7 @@ Read, write, check and delete values in nested PHP arrays with dot-notation path
 One branch per PHP minor, each requiring exactly that minor (`"php": ">=8.N <8.N+1"`):
 
 ```text
-8.0.x  8.1.x  8.2.x  8.3.x  8.4.x  8.5.x
+8.0.x  8.1.x  8.2.x  8.3.x  8.4.x  8.5.x  8.6.x
 ```
 
 `develop` follows the newest line. A fix lands on the oldest affected line first and is ported forward, retested on each line's own PHP.
@@ -31,7 +31,7 @@ One branch per PHP minor, each requiring exactly that minor (`"php": ">=8.N <8.N
 
 ## Branch notes
 
-Tooling follows the line's PHP: Pest 1 on `8.0.x` and `8.1.x`, Pest 3 on `8.2.x`, Pest 4 from `8.3.x`; Pint uses the `psr12` preset on `8.0.x` and `per` on the other lines. PHPStan starts at 2.1.18, the first release that infers the path parser's list type.
+Tooling follows the line's PHP: Pest 1 on `8.0.x` and `8.1.x`, Pest 3 on `8.2.x`, Pest 4 on `8.3.x` to `8.5.x`, Pest 5 on `8.6.x`; Pint uses the `psr12` preset on `8.0.x` and `per` on the other lines. PHPStan starts at 2.1.18, the first release that infers the path parser's list type.
 
 ## Documentation
 
