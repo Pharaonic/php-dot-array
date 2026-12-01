@@ -1,10 +1,16 @@
-## Upgrading from 2.x
+## Upgrade Guide
 
-{release.label} rebuilt the path engine. Every method and helper from 2.x still exists with the same parameters, and `delete()` still returns `bool`, but some results changed. Most of them were bugs.
+Patch releases within the `8.0.x` line need no migration steps: they keep every result and signature. Each release is listed in the [changelog]({package.githubUrl}/blob/8.0.x/CHANGELOG.md).
+
+Each PHP version has its own release line (`8.0.x`, `8.1.x`, …) with the same API. Composer picks the line that matches your PHP version, so upgrading PHP needs no code changes.
+
+### From 2.x to 8.0
+
+Version 8.0.0 rebuilt the path engine. Every method and helper from 2.x still exists with the same parameters, and `delete()` still returns `bool`, but some results changed. Most of them were bugs.
 
 The full list, with before and after values for every change, is in [UPGRADE.md]({package.githubUrl}/blob/8.0.x/UPGRADE.md).
 
-### What Changed
+#### What Changed
 
 | Change | Before | Now |
 | --- | --- | --- |
@@ -20,11 +26,11 @@ The full list, with before and after values for every change, is in [UPGRADE.md]
 | `\.`, `\*`, `\\` in a path | literal backslashes | escapes (see [Paths & Escaping](#paths)) |
 | `isNumericKeys()` on `[]`, `isMultidimensional()` on `['a' => []]` | `false` | `true` (now backed by `Pharaonic\Readable\Arr`) |
 
-### New
+#### New
 
 - `pull($path, $default)` returns a value and deletes it.
 - `set()`, `clear()`, `setArray()` and `setReference()` return the instance, so calls can be chained.
 
-### Deprecated
+#### Deprecated
 
-`isNumericKeys()`, `isMultidimensional()`, `isNulledValues()` and the `array_is_*()` helpers (use `Pharaonic\Readable\Arr` instead), and the third argument of `get()`, `has()`, `set()` and `delete()`. See the [API Reference](#api-reference) for replacements.
+`isNumericKeys()`, `isMultidimensional()`, `isNulledValues()` and the `array_is_*()` helpers (use `Pharaonic\Readable\Arr` instead), and the third argument of `get()`, `has()`, `set()` and `delete()`. See the [API Reference](#api-reference) for replacements. They keep working on every existing release line.

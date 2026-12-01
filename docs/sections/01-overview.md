@@ -10,22 +10,22 @@ Read, write, check and delete values in deeply nested PHP arrays using dot-notat
 
 :::features
 ### Dot-Notation Paths {icon="code-brackets"}
-`get('user.profile.name')`, `set('a.b.c', 1)`: missing keys are created on write.
+Read user.profile.name or write a.b.c in one call; missing keys are created on write.
 
 ### Wildcards {icon="grid"}
-`users.*.email` reaches the value in every element, nested wildcards included.
+users.*.email reaches the value in every element, nested wildcards included.
 
 ### Safe Defaults {icon="check-circle"}
-`get('user.phone', 'n/a')` falls back for missing and `null` values; `has()` still sees a `null` key.
+Defaults cover missing and null values, while has() still sees a key set to null.
 
 ### Escaping {icon="pencil"}
-`config.app\.name` reads the key `app.name`; `items.\*` reads the key `*`.
+A backslash escapes a dot or a star, so keys like app.name and * stay reachable.
 
 ### Reference Mode {icon="switch"}
-`setReference($array)` writes every change straight to your own array.
+setReference() writes every change straight to your own array.
 
 ### ArrayAccess & Countable {icon="lines"}
-`$dot['user.name']`, `isset()`, `unset()`, `count()`, iteration and `json_encode()` all work.
+Array syntax, isset(), unset(), count(), foreach and json_encode() all work.
 :::
 
 :::info Quick Tip
